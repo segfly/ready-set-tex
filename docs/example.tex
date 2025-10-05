@@ -1,0 +1,79 @@
+\documentclass{article}
+\usepackage[preprint]{styles/neurips_2025}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+\title{Ready-Set-TeX: A Prepackaged LaTeX Authoring Environment}
+
+% \author{%
+%   John Smith\\
+%   Institution\\
+%   \texttt{jsmith@example.com} \\
+% }
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document describes a templated Dev Container and VS Code environment for authoring papers using LaTeX. It provides a starting point for writing LaTeX documents with preconfigured extensions and packages, enabling code-centric writing, version control, and AI-powered citation generation.
+\end{abstract}
+
+\section{Overview}
+
+While there are many LaTeX editors and online services available, a code-centric approach offers benefits such as using GitHub Copilot~\cite{copilot}, GitHub Actions~\cite{github-actions}, Git-based version control~\cite{git}, and custom integrations with AI services like Retrieval-Augmented Generation (RAG)~\cite{cloudflare-ai-search}.
+
+\section{Getting Started}
+
+Open the repository in VS Code using the Dev Containers extension~\cite{dev-containers} or GitHub Codespace. Once the dev container is built and the IDE is launched, you are ready to author LaTeX documents.
+
+The following starting files are included:
+\begin{itemize}
+    \item \texttt{docs/example.tex}: Example LaTeX document using the NeurIPS 2025 style template.
+    \item \texttt{docs/references.bib}: Sample BibTeX file for citations and references.
+    \item \texttt{docs/styles/}: Folder with style files for formatting documents.
+\end{itemize}
+
+\section{Generating Citations with RAG}
+
+This environment includes GitHub Copilot chat mode prompt templates for research and citation tasks using Cloudflare's AI Search MCP service~\cite{cloudflare-ai-search}. You can populate a Cloudflare vector database with your research papers and ask Copilot to generate citations from your collection.
+
+The citation chat mode expects document filenames indexed by Cloudflare AI Search to be prefixed with their BibTeX keys, e.g., \texttt{(bibtex-key) filename.pdf}. Ensure your \texttt{references.bib} file is properly formatted so LaTeX can resolve citations.
+
+To generate citations for claims in your LaTeX document:
+\begin{enumerate}
+    \item Set up an AI Search index and add your PDFs, ensuring filenames are formatted as specified.
+    \item Configure VS Code to use the Cloudflare MCP service~\cite{cloudflare-mcp}. Authentication may be required.
+    \item In your LaTeX file, highlight the paragraph or sentences containing claims to support with citations.
+    \item Open Copilot Chat, switch to the Citation chat mode, and ask the LLM to add citations for the selected text.
+    \item Review the changes, including inserted citations and an appended comment block listing claims, queries, and supporting excerpts.
+\end{enumerate}
+
+The LLM uses BibTeX keys from filenames in the Cloudflare index to create citations; it does not require the \texttt{references.bib} file for context.
+
+\section{Additional Reading}
+
+For more on LaTeX authoring, see the LaTeX Workshop VS Code extension~\cite{latex-workshop}.
+
+\subsection{Helpful BibTex Resources}
+\begin{itemize}
+  \item \url{https://flamingtempura.github.io/bibtex-tidy/index.html}
+  \item \url{https://www.bibtex.com/converters/}
+\end{itemize}
+
+
+\section{Copyright Notice}
+All content in this repository is licensed under the Apache 2.0 License, unless otherwise noted.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,41 @@
+# Ignore all by default
+*
+
+# Include key directories and children
+!.devcontainer/
+!.devcontainer/**
+!.github/
+!.github/**
+!.vscode/
+!.vscode/**
+!src/
+!src/**
+!docs/
+!docs/**/*.tex
+!docs/**/*.bib
+!docs/**/*.pdf
+!docs/styles/
+!docs/styles/**/*.tex
+!docs/styles/**/*.sty
+!docs/styles/**/*.pdf
+!tests/
+!tests/**
+!dockerfiles/
+!dockerfiles/**
+
+# Include key files
+!template-configuration-needed
+!.env
+!.gitignore
+!.editorconfig
+!.actrc
+!README.md
+!LICENSE
+!NOTICE
+!Dockerfile
+!pyproject.toml
+!poetry.lock
+!poetry.toml
+
+# Ignore these after the recusive include
+__pycache__
